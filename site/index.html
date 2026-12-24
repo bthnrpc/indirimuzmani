@@ -9,270 +9,364 @@
 <meta property="og:description" content="İndiriminiz gerçekse, bunu fiyat geçmişi söyler. Kampanya bildirimi, satış ortaklığı ve sponsorlu vitrin.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://business.indirimuzmani.com/">
+<meta name="theme-color" content="#ef3b2d">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="canonical" href="https://business.indirimuzmani.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-/* Yon: kagit uzerinde murekkep; tek cesur yer kahramandaki fiyat cizgisi (logodaki dusen cizginin devami).
-   Baslik Bricolage Grotesque, govde Manrope (logonun yazi ailesi), rakamlar JetBrains Mono. Kart yok: cetvel cizgili satirlar. */
+/* Yon: boydan boya bantlar. Acilis logo gradyaninda ve ekrani kaplar; sagda sitede o an yakalanan GERCEK indirimlerin
+   kartlari (canli veri, urun gorselleri). Baslik Bricolage Grotesque, govde Manrope, rakam JetBrains Mono. */
 :root {
-  --kagit: #f3f3ef; --kagit-2: #e9e9e3; --murekkep: #15171b; --soluk: #5b616b; --cizgi: #cfd0c9;
-  --marka: #f4512c; --marka-koyu: #c93a18; --gercek: #12814a;
+  --kagit: #f6f5f1; --beyaz: #ffffff; --murekkep: #14161a; --murekkep-2: #1e2127; --soluk: #5d636d; --cizgi: #dcdcd4;
+  --marka: #f4512c; --marka-koyu: #c93a18; --gecis: linear-gradient(118deg, #e8301f 0%, #f4512c 46%, #ff7a3d 100%);
+  --gercek: #12814a; --gercek-acik: #7fe0ad;
   --baslik: "Bricolage Grotesque", "Arial Narrow", Arial, sans-serif;
   --govde: "Manrope", "Segoe UI", system-ui, sans-serif;
   --rakam: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --kenar: clamp(20px, 5.2vw, 104px);
   color-scheme: light;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--kagit); color: var(--murekkep); font-family: var(--govde); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--kagit); color: var(--murekkep); font-family: var(--govde); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 a { color: inherit; }
-:focus-visible { outline: 2px solid var(--marka); outline-offset: 3px; border-radius: 2px; }
-.sar { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+img { max-width: 100%; display: block; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 6px var(--murekkep); border-radius: 3px; }
+.ic { padding-left: var(--kenar); padding-right: var(--kenar); max-width: 1760px; margin: 0 auto; width: 100%; }
+h2 { font: 800 clamp(34px, 4.6vw, 72px)/1 var(--baslik); letter-spacing: -.035em; margin: 0; text-wrap: balance; }
+.ust-yazi { font: 700 13px var(--rakam); letter-spacing: .06em; text-transform: uppercase; margin: 0 0 22px; }
 
-/* ust serit */
-.ust { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 0; }
+/* ---------- acilis ---------- */
+.acilis { background: var(--gecis); color: #fff; position: relative; overflow: hidden; min-height: min(92vh, 980px); display: flex; flex-direction: column; }
+.acilis::before { content: ""; position: absolute; inset: 0; background:
+  radial-gradient(60% 70% at 88% 8%, rgba(255, 214, 153, .38), transparent 62%),
+  radial-gradient(50% 60% at 4% 100%, rgba(120, 12, 6, .42), transparent 65%); pointer-events: none; }
+.ust { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-top: 26px; padding-bottom: 10px; }
 .ust .logo { display: flex; align-items: center; gap: 14px; text-decoration: none; }
-.ust .logo svg { height: 30px; width: auto; display: block; }
-.ust .logo span { font: 600 13px var(--rakam); letter-spacing: .02em; color: var(--soluk); border-left: 1px solid var(--cizgi); padding-left: 14px; }
-.ust nav { display: flex; align-items: center; gap: 26px; font-size: 15px; font-weight: 500; }
-.ust nav a { text-decoration: none; }
-.ust nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
-.ust nav a.dis { color: var(--soluk); }
+.ust .logo svg { height: 34px; width: auto; display: block; }
+.ust .logo span { font: 700 12px var(--rakam); letter-spacing: .08em; text-transform: uppercase; border: 1.5px solid rgba(255,255,255,.7); padding: 4px 9px; border-radius: 3px; }
+.ust nav { display: flex; align-items: center; gap: 30px; font-size: 15.5px; font-weight: 700; }
+.ust nav a { text-decoration: none; opacity: .92; }
+.ust nav a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 6px; }
+.ust nav .cta { background: #fff; color: var(--murekkep); padding: 11px 18px; border-radius: 4px; opacity: 1; }
+.ust nav .cta:hover { text-decoration: none; background: var(--murekkep); color: #fff; }
 
-/* kahraman */
-.kahraman { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr); gap: 56px; align-items: end; padding: 54px 0 70px; border-top: 1px solid var(--murekkep); }
-.kimler { font: 500 13px var(--rakam); color: var(--soluk); margin: 0 0 26px; }
-h1 { font: 800 clamp(42px, 6.3vw, 86px)/.98 var(--baslik); letter-spacing: -.035em; margin: 0; text-wrap: balance; }
-h1 em { font-style: normal; color: var(--marka); }
-.giris { font-size: 19px; line-height: 1.55; max-width: 31em; margin: 30px 0 0; color: #2b2f36; }
-.dugmeler { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; margin-top: 36px; }
-.dugme { display: inline-block; background: var(--murekkep); color: var(--kagit); text-decoration: none; font-weight: 600; font-size: 16px; padding: 15px 24px; border-radius: 3px; transition: background .15s; }
-.dugme:hover { background: var(--marka-koyu); }
-.ikincil { font-weight: 600; font-size: 16px; text-underline-offset: 6px; text-decoration-thickness: 1.5px; }
+.sahne { position: relative; flex: 1; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: clamp(24px, 4vw, 80px); align-items: center; padding-top: 34px; padding-bottom: 150px; }
+h1 { font: 800 clamp(48px, 7.6vw, 132px)/.92 var(--baslik); letter-spacing: -.045em; margin: 0; text-wrap: balance; }
+h1 span { display: inline-block; background: #fff; color: var(--marka-koyu); padding: 0 .13em .06em; margin: 0 -.05em; border-radius: .08em; transform: rotate(-1.6deg); }
+.giris { font-size: clamp(18px, 1.5vw, 23px); line-height: 1.5; max-width: 30em; margin: 34px 0 0; font-weight: 500; }
+.dugmeler { display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: center; margin-top: 38px; }
+.dugme { display: inline-block; background: var(--murekkep); color: #fff; text-decoration: none; font-weight: 800; font-size: 17px; padding: 18px 30px; border-radius: 5px; transition: transform .15s, background .15s; }
+.dugme:hover { transform: translateY(-2px); background: #000; }
+.ikincil { font-weight: 800; font-size: 17px; text-underline-offset: 7px; text-decoration-thickness: 2px; }
 
-figure.grafik { margin: 0; }
+/* canli kart yigini */
+.yigin { position: relative; height: clamp(380px, 38vw, 560px); }
+.yigin .kart { position: absolute; width: min(78%, 430px); }
+.yigin .kart:nth-child(1) { left: 0; top: 6%; transform: rotate(-6deg); z-index: 1; }
+.yigin .kart:nth-child(2) { right: 0; top: 0; transform: rotate(5deg); z-index: 2; }
+.yigin .kart:nth-child(3) { left: 17%; bottom: 0; transform: rotate(-1.5deg); z-index: 3; }
+.yigin .canli { position: absolute; right: 2%; bottom: -34px; z-index: 4; font: 700 12px var(--rakam); letter-spacing: .04em; background: var(--murekkep); color: #fff; padding: 8px 12px; border-radius: 99px; display: flex; align-items: center; gap: 9px; }
+.yigin .canli i { width: 9px; height: 9px; border-radius: 50%; background: var(--gercek-acik); box-shadow: 0 0 0 0 rgba(127,224,173,.7); }
+.kart { background: #fff; color: var(--murekkep); border-radius: 14px; padding: 14px; box-shadow: 0 24px 60px rgba(70, 8, 0, .34), 0 2px 0 rgba(255,255,255,.6) inset; display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: center; text-decoration: none; }
+.kart .gorsel { width: 96px; height: 96px; border-radius: 9px; background: #f1f1ed; overflow: hidden; display: grid; place-items: center; }
+.kart .gorsel img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.kart .magaza { font: 700 11px var(--rakam); letter-spacing: .05em; text-transform: uppercase; color: var(--soluk); }
+.kart .ad { font-weight: 700; font-size: 14.5px; line-height: 1.3; margin: 4px 0 8px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.kart .fiyat { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; font-family: var(--rakam); }
+.kart .yeni { font-weight: 700; font-size: 19px; letter-spacing: -.02em; }
+.kart .eski { font-size: 13px; color: var(--soluk); text-decoration: line-through; }
+.kart .oran { font: 700 12px var(--rakam); background: var(--gercek); color: #fff; padding: 3px 7px; border-radius: 4px; }
+.kart.bos .gorsel, .kart.bos .ad, .kart.bos .fiyat { background: #ececE6; color: transparent; border-radius: 6px; }
+
+/* acilisin altindaki fiyat cizgisi */
+.cizgi-bandi { position: absolute; left: 0; right: 0; bottom: 0; height: 132px; pointer-events: none; }
+.cizgi-bandi svg { width: 100%; height: 100%; display: block; }
+.cizgi-bandi path.zemin { fill: var(--murekkep); }
+.cizgi-bandi path.hat { fill: none; stroke: #fff; stroke-width: 4; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+
+/* ---------- rakamlar ---------- */
+.rakamlar { background: var(--murekkep); color: #fff; }
+.rakamlar .ic { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding-top: 26px; padding-bottom: 76px; }
+.rakamlar div div { padding: 0 26px 0 0; }
+.rakamlar b { display: block; font: 800 clamp(44px, 6.4vw, 118px)/.95 var(--baslik); letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.rakamlar b small { font-size: .42em; letter-spacing: -.02em; margin-left: .12em; color: #ff9d73; }
+.rakamlar span { display: block; font-size: clamp(14px, 1.15vw, 18px); color: #a9adb5; margin-top: 12px; font-weight: 600; }
+
+/* ---------- yontem ---------- */
+.yontem { padding: clamp(70px, 8vw, 140px) 0; }
+.yontem .ic { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(30px, 5vw, 110px); align-items: start; }
+.yontem .ust-yazi { color: var(--marka-koyu); }
+.grafik { background: var(--beyaz); border-radius: 22px; padding: clamp(18px, 2.6vw, 44px); box-shadow: 0 1px 0 var(--cizgi), 0 40px 80px -40px rgba(20,22,26,.25); position: sticky; top: 28px; }
 .grafik svg { display: block; width: 100%; height: auto; overflow: visible; }
-.grafik figcaption { font-size: 14px; color: var(--soluk); margin-top: 14px; max-width: 34em; }
+.grafik p { font-size: 15px; color: var(--soluk); margin: 16px 0 0; }
 .g-eksen { stroke: var(--cizgi); stroke-width: 1; }
-.g-cizgi { fill: none; stroke: var(--murekkep); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
-.g-marka { fill: none; stroke: var(--marka); stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; }
-.g-nokta { fill: var(--marka); }
-.g-yazi { font: 500 12.5px var(--rakam); fill: var(--soluk); }
-.g-fiyat { font: 700 13px var(--rakam); fill: var(--murekkep); }
-.g-iyi { font: 700 13px var(--rakam); fill: var(--gercek); }
-.g-kotu { font: 500 12.5px var(--rakam); fill: var(--soluk); text-decoration: line-through; }
-.g-not { font: 600 13px var(--govde); fill: var(--murekkep); }
+.g-cizgi { fill: none; stroke: var(--murekkep); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+.g-marka { fill: none; stroke: var(--marka); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+.g-alan { fill: rgba(244, 81, 44, .12); }
+.g-nokta { fill: var(--marka); stroke: #fff; stroke-width: 4; }
+.g-yazi { font: 500 13px var(--rakam); fill: var(--soluk); }
+.g-fiyat { font: 700 15px var(--rakam); fill: var(--murekkep); }
+.g-iyi { font: 700 17px var(--rakam); fill: var(--gercek); }
+.g-kotu { font: 700 14px var(--rakam); fill: var(--soluk); text-decoration: line-through; }
+.g-not { font: 800 15px var(--govde); fill: var(--murekkep); }
+.adimlar { list-style: none; margin: 34px 0 0; padding: 0; counter-reset: adim; }
+.adimlar li { counter-increment: adim; padding: 26px 0 26px 78px; border-top: 2px solid var(--murekkep); position: relative; }
+.adimlar li::before { content: "0" counter(adim); position: absolute; left: 0; top: 24px; font: 800 34px/1 var(--baslik); letter-spacing: -.04em; color: var(--marka); }
+.adimlar h3 { font: 800 clamp(21px, 1.9vw, 28px)/1.15 var(--baslik); letter-spacing: -.02em; margin: 0 0 8px; }
+.adimlar p { margin: 0; color: #2c3037; }
+
+/* ---------- canli serit ---------- */
+.serit { background: var(--beyaz); padding: clamp(60px, 6vw, 104px) 0 clamp(56px, 6vw, 96px); overflow: hidden; }
+.serit .bas { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 18px 40px; margin-bottom: 40px; }
+.serit .bas p { margin: 0; max-width: 30em; color: var(--soluk); font-size: 16px; }
+.akis { display: flex; gap: 20px; width: max-content; padding: 6px 0 26px; }
+.akis .kart { width: 360px; box-shadow: 0 0 0 1.5px var(--cizgi), 0 22px 40px -26px rgba(20,22,26,.4); flex: none; }
 @media (prefers-reduced-motion: no-preference) {
-  .g-cizgi, .g-marka { stroke-dasharray: 1; stroke-dashoffset: 1; animation: ciz 1.5s cubic-bezier(.6,0,.2,1) .25s forwards; }
-  .g-marka { animation-delay: 1.5s; animation-duration: .7s; }
-  .g-son { opacity: 0; animation: belir .5s ease 2.1s forwards; }
+  .akis.doner { animation: kay 70s linear infinite; }
+  .akis.doner:hover { animation-play-state: paused; }
+  @keyframes kay { to { transform: translateX(-50%); } }
+  .yigin .canli i { animation: nabiz 1.8s ease-out infinite; }
+  @keyframes nabiz { to { box-shadow: 0 0 0 12px rgba(127,224,173,0); } }
+  .g-cizgi, .g-marka { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .gorundu .g-cizgi { animation: ciz 1.4s cubic-bezier(.6,0,.2,1) forwards; }
+  .gorundu .g-marka { animation: ciz .7s cubic-bezier(.6,0,.2,1) 1.3s forwards; }
+  .g-son { opacity: 0; } .gorundu .g-son { animation: belir .5s ease 1.9s forwards; }
   @keyframes ciz { to { stroke-dashoffset: 0; } }
   @keyframes belir { to { opacity: 1; } }
 }
+.serit-kaydir { overflow-x: auto; scrollbar-width: none; }
+.serit-kaydir::-webkit-scrollbar { display: none; }
 
-/* rakam seridi */
-.rakamlar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--murekkep); border-bottom: 1px solid var(--murekkep); }
-.rakamlar div { padding: 26px 22px 24px 0; border-left: 1px solid var(--cizgi); padding-left: 22px; }
-.rakamlar div:first-child { border-left: 0; padding-left: 0; }
-.rakamlar b { display: block; font: 700 clamp(26px, 3.2vw, 40px)/1.05 var(--rakam); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-.rakamlar span { display: block; font-size: 14.5px; color: var(--soluk); margin-top: 8px; }
+/* ---------- teklifler: uc boydan panel ---------- */
+.teklifler { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.teklif { padding: clamp(40px, 5vw, 92px) clamp(24px, 3.4vw, 64px) clamp(48px, 5vw, 96px); min-height: clamp(520px, 46vw, 720px); display: flex; flex-direction: column; }
+.teklif:nth-child(1) { background: #ebeae3; }
+.teklif:nth-child(2) { background: var(--gecis); color: #fff; }
+.teklif:nth-child(3) { background: var(--murekkep); color: #fff; }
+.teklif .etiket { align-self: flex-start; font: 700 12.5px var(--rakam); letter-spacing: .08em; padding: 7px 11px; border: 2px solid currentColor; border-radius: 3px; }
+.teklif h3 { font: 800 clamp(34px, 3.7vw, 62px)/.98 var(--baslik); letter-spacing: -.04em; margin: clamp(60px, 8vw, 150px) 0 22px; text-wrap: balance; }
+.teklif p { margin: 0 0 22px; font-size: clamp(16px, 1.2vw, 19px); font-weight: 500; max-width: 26em; }
+.teklif ul { margin: auto 0 0; padding: 22px 0 0; list-style: none; display: grid; gap: 9px; font-size: 15.5px; font-weight: 600; border-top: 2px solid currentColor; }
+.teklif li { display: grid; grid-template-columns: 22px 1fr; }
+.teklif li::before { content: "\2192"; }
+.teklifler-bas { background: var(--kagit); padding: clamp(70px, 7vw, 120px) 0 clamp(36px, 4vw, 64px); }
+.teklifler-bas .ic { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 60px; }
+.teklifler-bas p { margin: 0; max-width: 28em; color: #2c3037; }
 
-/* bolumler */
-section { padding: 92px 0 0; }
-.bolum-bas { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: end; margin-bottom: 38px; }
-h2 { font: 700 clamp(30px, 3.9vw, 50px)/1.04 var(--baslik); letter-spacing: -.03em; margin: 0; text-wrap: balance; }
-.bolum-bas p { margin: 0; color: #2b2f36; max-width: 36em; }
+/* ---------- yerler ---------- */
+.yerler { padding: clamp(70px, 8vw, 140px) 0; }
+.yerler .izgara { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2vw, 34px); margin-top: 50px; }
+.yer { background: var(--beyaz); border-radius: 20px; padding: 22px 22px 26px; box-shadow: 0 1px 0 var(--cizgi); display: flex; flex-direction: column; gap: 18px; }
+.yer .sahne2 { height: 250px; border-radius: 14px; overflow: hidden; position: relative; display: grid; place-items: center; padding: 18px; }
+.yer b { font: 800 26px/1.1 var(--baslik); letter-spacing: -.02em; }
+.yer span { color: var(--soluk); font-size: 15.5px; }
+.s-site { background: #eeeee8; } .s-tg { background: #d6ecfb; } .s-ig { background: linear-gradient(140deg, #ffd6a0, #ff8db0 55%, #a98bff); } .s-ep { background: #e4f3ea; }
+.mini { background: #fff; border-radius: 12px; padding: 12px; width: 100%; box-shadow: 0 14px 30px -14px rgba(20,22,26,.35); font-size: 12.5px; line-height: 1.35; }
+.mini .m-ad { font-weight: 700; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.mini .m-fiyat { font: 700 15px var(--rakam); margin-top: 6px; }
+.mini .m-fiyat s { font-size: 11px; color: var(--soluk); font-weight: 500; margin-left: 6px; }
+.mini img { width: 100%; height: 96px; object-fit: contain; mix-blend-mode: multiply; margin-bottom: 8px; }
+.mini svg { width: 100%; height: 34px; margin-top: 8px; display: block; }
+.balon { border-radius: 14px 14px 14px 4px; }
+.hikaye { width: 62%; aspect-ratio: 9 / 15; border-radius: 16px; background: #fff; padding: 12px; box-shadow: 0 14px 30px -12px rgba(60, 10, 60, .5); display: flex; flex-direction: column; justify-content: space-between; font-size: 12px; }
+.hikaye img { height: 46%; width: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.hikaye .h-fiyat { font: 800 22px/1 var(--baslik); letter-spacing: -.03em; }
+.zarf { border-top: 4px solid var(--marka); }
+.zarf .konu { font-weight: 800; margin-bottom: 6px; }
 
-.yontem { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--murekkep); }
-.yontem li { display: grid; grid-template-columns: 76px minmax(0, 5fr) minmax(0, 7fr); gap: 24px; padding: 26px 0; border-bottom: 1px solid var(--cizgi); align-items: baseline; }
-.yontem .no { font: 500 14px var(--rakam); color: var(--marka-koyu); }
-.yontem h3 { font: 700 23px/1.2 var(--baslik); letter-spacing: -.015em; margin: 0; }
-.yontem p { margin: 0; color: #2b2f36; }
-
-.teklifler { border-top: 1px solid var(--murekkep); }
-.teklif { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; padding: 38px 0; border-bottom: 1px solid var(--cizgi); }
-.teklif h3 { font: 700 clamp(26px, 2.8vw, 34px)/1.1 var(--baslik); letter-spacing: -.02em; margin: 0 0 12px; }
-.etiket { display: inline-block; font: 700 12px var(--rakam); letter-spacing: .03em; padding: 5px 9px; border: 1.5px solid var(--murekkep); border-radius: 2px; }
-.etiket.dolu { background: var(--murekkep); color: var(--kagit); }
-.teklif p { margin: 0 0 14px; color: #2b2f36; max-width: 38em; }
-.teklif ul { margin: 0; padding: 0; list-style: none; font-size: 15.5px; color: var(--soluk); display: grid; gap: 6px; }
-.teklif li::before { content: "\2014\00a0\00a0"; color: var(--cizgi); }
-.teklif .ilke { color: var(--murekkep); font-weight: 600; }
-
-.yerler { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--murekkep); }
-.yerler div { padding: 24px 22px 0 0; }
-.yerler b { display: block; font: 700 19px var(--baslik); margin-bottom: 6px; }
-.yerler span { font-size: 15px; color: var(--soluk); }
-
-/* iletisim */
-.iletisim { background: var(--murekkep); color: var(--kagit); margin-top: 100px; padding: 84px 0 90px; }
-.iletisim .izgara { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; }
-.iletisim h2 { color: var(--kagit); }
-.iletisim .yan p { color: #b9bcc2; max-width: 26em; margin: 22px 0 0; }
-form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 20px; }
-label { display: grid; gap: 7px; font-size: 13.5px; font-weight: 600; color: #b9bcc2; }
+/* ---------- iletisim ---------- */
+.iletisim { background: var(--murekkep); color: #fff; padding: clamp(80px, 9vw, 150px) 0; position: relative; overflow: hidden; }
+.iletisim::before { content: ""; position: absolute; right: -12%; top: -40%; width: 60%; aspect-ratio: 1; background: radial-gradient(closest-side, rgba(244,81,44,.34), transparent); pointer-events: none; }
+.iletisim .ic { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(36px, 6vw, 120px); align-items: start; }
+.iletisim h2 { font-size: clamp(44px, 6.4vw, 108px); }
+.iletisim .yan p { color: #b9bcc2; max-width: 24em; margin: 30px 0 0; font-size: clamp(17px, 1.35vw, 21px); }
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 24px; background: var(--murekkep-2); padding: clamp(22px, 3vw, 46px); border-radius: 22px; box-shadow: 0 0 0 1px #30343b; }
+label { display: grid; gap: 8px; font-size: 13.5px; font-weight: 700; color: #b9bcc2; }
 label.tam { grid-column: 1 / -1; }
-input, select, textarea { font: 500 16px var(--govde); color: var(--kagit); background: transparent; border: 0; border-bottom: 1.5px solid #4a4e56; padding: 9px 0 11px; border-radius: 0; width: 100%; }
-select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, #b9bcc2 50%), linear-gradient(135deg, #b9bcc2 50%, transparent 50%); background-position: calc(100% - 12px) 55%, calc(100% - 6px) 55%; background-size: 6px 6px; background-repeat: no-repeat; }
-select option { color: #15171b; }
-textarea { min-height: 120px; resize: vertical; }
-input:focus, select:focus, textarea:focus { outline: 0; border-bottom-color: var(--marka); }
+input, select, textarea { font: 600 17px var(--govde); color: #fff; background: #14161a; border: 1.5px solid #3a3e46; padding: 14px 14px; border-radius: 9px; width: 100%; }
+select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, #b9bcc2 50%), linear-gradient(135deg, #b9bcc2 50%, transparent 50%); background-position: calc(100% - 22px) 55%, calc(100% - 16px) 55%; background-size: 6px 6px; background-repeat: no-repeat; }
+select option { color: #15171b; background: #fff; }
+textarea { min-height: 140px; resize: vertical; }
+input:focus, select:focus, textarea:focus { outline: 0; border-color: var(--marka); box-shadow: 0 0 0 4px rgba(244,81,44,.25); }
 .tuzak { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.gonder { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 22px; margin-top: 8px; }
-button { font: 700 16px var(--govde); background: var(--marka); color: #fff; border: 0; padding: 15px 28px; border-radius: 3px; cursor: pointer; transition: background .15s; }
-button:hover { background: var(--marka-koyu); }
-button:disabled { opacity: .55; cursor: default; }
-#durum { font-size: 15px; color: #b9bcc2; min-height: 1.5em; }
-#durum.iyi { color: #7fd6a4; } #durum.kotu { color: #ffb4a1; }
+.gonder { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 22px; }
+button { font: 800 17px var(--govde); background: var(--gecis); color: #fff; border: 0; padding: 18px 34px; border-radius: 9px; cursor: pointer; transition: transform .15s; }
+button:hover { transform: translateY(-2px); }
+button:disabled { opacity: .55; cursor: default; transform: none; }
+#durum { font-size: 15.5px; color: #b9bcc2; min-height: 1.5em; font-weight: 600; }
+#durum.iyi { color: var(--gercek-acik); } #durum.kotu { color: #ffb4a1; }
 
-footer { background: var(--murekkep); color: #8d9199; font-size: 14px; padding: 0 0 34px; }
-footer .sar { display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: space-between; border-top: 1px solid #33373e; padding-top: 22px; }
-footer a { color: #c8cbd0; }
+footer { background: var(--murekkep); color: #8d9199; font-size: 14.5px; padding: 0 0 38px; }
+footer .ic { display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: space-between; }
+footer .ic > * { border-top: 1px solid #33373e; padding-top: 24px; flex: 1 1 220px; }
+footer a { color: #d5d8dc; }
 
-@media (max-width: 900px) {
-  .ust nav a:not(.dis) { display: none; }
-  .kahraman { grid-template-columns: 1fr; gap: 44px; padding: 38px 0 54px; }
-  .rakamlar { grid-template-columns: 1fr 1fr; }
-  .rakamlar div:nth-child(3) { border-left: 0; padding-left: 0; }
-  .rakamlar div:nth-child(n+3) { border-top: 1px solid var(--cizgi); }
-  .bolum-bas, .teklif, .iletisim .izgara { grid-template-columns: 1fr; gap: 18px; }
-  .yontem li { grid-template-columns: 44px 1fr; }
-  .yontem li p { grid-column: 2; }
-  .yerler { grid-template-columns: 1fr 1fr; }
-  section { padding-top: 70px; }
+@media (max-width: 1000px) {
+  .ust nav a:not(.cta) { display: none; }
+  .sahne { grid-template-columns: 1fr; padding-bottom: 170px; }
+  .yigin { height: 400px; max-width: 520px; }
+  .rakamlar .ic { grid-template-columns: 1fr 1fr; gap: 34px 0; }
+  .yontem .ic, .iletisim .ic { grid-template-columns: 1fr; }
+  .grafik { position: static; }
+  .teklifler { grid-template-columns: 1fr; }
+  .teklif { min-height: 0; }
+  .teklif h3 { margin-top: 46px; }
+  .yerler .izgara { grid-template-columns: 1fr 1fr; }
 }
-@media (max-width: 520px) {
+@media (max-width: 560px) {
   body { font-size: 16px; }
-  .sar { padding: 0 18px; }
   .ust .logo span { display: none; }
+  .yigin { height: 330px; }
+  .yigin .kart { width: 86%; grid-template-columns: 72px 1fr; }
+  .yigin .kart .gorsel { width: 72px; height: 72px; }
   form { grid-template-columns: 1fr; }
-  .yerler { grid-template-columns: 1fr; }
+  .yerler .izgara { grid-template-columns: 1fr; }
+  .akis .kart { width: 300px; }
 }
 </style>
 </head>
 <body>
 
-<div class="sar">
-  <header class="ust">
-    <a class="logo" href="/" aria-label="İndirim Uzmanı, işletmeler için"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 244.4 40" role="img" aria-label="İndirim Uzmanı"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ef3b2d"/><stop offset="1" stop-color="#ff6a3d"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#lg)"/><path d="M9 11 L17 29 L24 21 L31 25" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M53.16 7.7719999999999985V4.100000000000001H56.832V7.7719999999999985ZM53.16 30.02V10.579999999999998H56.832V30.02Z M70.27799999999999 30.02V23.134999999999998Q70.27799999999999 22.6355 70.22399999999999 21.85925Q70.17 21.083 69.8865 20.299999999999997Q69.603 19.517 68.96175 18.990499999999997Q68.3205 18.464 67.146 18.464Q66.6735 18.464 66.1335 18.612499999999997Q65.59349999999999 18.761 65.121 19.18625Q64.6485 19.6115 64.34475 20.435Q64.041 21.258499999999998 64.041 22.622L61.934999999999995 21.622999999999998Q61.934999999999995 19.895 62.637 18.383000000000003Q63.339 16.871000000000002 64.74975 15.9395Q66.1605 15.008 68.307 15.008Q70.0215 15.008 71.1015 15.5885Q72.1815 16.169 72.78225 17.060000000000002Q73.383 17.951 73.6395 18.916249999999998Q73.896 19.8815 73.94999999999999 20.677999999999997Q74.00399999999999 21.4745 74.00399999999999 21.839V30.02ZM60.315 30.02V15.44H63.582V20.273H64.041V30.02Z M82.887 30.425Q80.8755 30.425 79.3635 29.4125Q77.8515 28.4 77.00775 26.6585Q76.164 24.917 76.164 22.73Q76.164 20.502499999999998 77.02125000000001 18.76775Q77.8785 17.033 79.43100000000001 16.034Q80.9835 15.035 83.07600000000001 15.035Q85.155 15.035 86.5725 16.0475Q87.99000000000001 17.060000000000002 88.71900000000001 18.8015Q89.44800000000001 20.543 89.44800000000001 22.73Q89.44800000000001 24.917 88.71225000000001 26.6585Q87.9765 28.4 86.5185 29.4125Q85.0605 30.425 82.887 30.425ZM83.48100000000001 27.158Q84.7095 27.158 85.44525 26.6045Q86.181 26.051 86.505 25.052Q86.82900000000001 24.053 86.82900000000001 22.73Q86.82900000000001 21.407 86.505 20.408Q86.181 19.409 85.47225 18.8555Q84.76350000000001 18.302 83.616 18.302Q82.3875 18.302 81.59775 18.902749999999997Q80.808 19.5035 80.43 20.50925Q80.052 21.515 80.052 22.73Q80.052 23.9585 80.41650000000001 24.96425Q80.781 25.97 81.537 26.564Q82.293 27.158 83.48100000000001 27.158ZM86.82900000000001 30.02V20.03H86.37V10.579999999999998H90.069V30.02Z M93.57900000000001 13.415V10.175H97.251V13.415ZM93.57900000000001 30.02V15.44H97.251V30.02Z M100.76100000000001 30.02V15.44H104.001V19.003999999999998L103.65 18.545Q103.93350000000001 17.789 104.406 17.168Q104.8785 16.547 105.56700000000001 16.142Q106.0935 15.818 106.71450000000002 15.63575Q107.33550000000001 15.4535 107.99700000000001 15.40625Q108.6585 15.359 109.32000000000001 15.44V18.869Q108.7125 18.68 107.90925000000001 18.74075Q107.10600000000001 18.801499999999997 106.45800000000001 19.112000000000002Q105.81 19.409 105.3645 19.90175Q104.91900000000001 20.3945 104.68950000000001 21.06275Q104.46000000000001 21.731 104.46000000000001 22.567999999999998V30.02Z M111.61500000000001 13.415V10.175H115.287V13.415ZM111.61500000000001 30.02V15.44H115.287V30.02Z M136.347 30.02V21.407Q136.347 19.9625 135.66525000000001 19.15925Q134.98350000000002 18.356 133.782 18.356Q133.01250000000002 18.356 132.4455 18.71375Q131.8785 19.0715 131.56125 19.71275Q131.244 20.354 131.244 21.191L129.705 20.165Q129.705 18.6665 130.41375 17.519Q131.1225 16.371499999999997 132.31725 15.730249999999998Q133.512 15.089 134.97 15.089Q137.4675 15.089 138.74325 16.56725Q140.019 18.0455 140.019 20.435000000000002V30.02ZM118.77000000000001 30.02V15.44H122.01V20.273H122.46900000000001V30.02ZM127.572 30.02V21.407Q127.572 19.9625 126.89025000000001 19.15925Q126.20850000000002 18.356 125.007 18.356Q123.85950000000001 18.356 123.16425000000001 19.14575Q122.46900000000001 19.935499999999998 122.46900000000001 21.191L120.93 20.110999999999997Q120.93 18.68 121.6455 17.546Q122.361 16.412 123.56925000000001 15.750499999999999Q124.7775 15.089 126.27600000000001 15.089Q127.99050000000001 15.089 129.09075 15.818000000000001Q130.191 16.547 130.7175 17.762Q131.244 18.977 131.244 20.435000000000002V30.02Z  M155.76000000000002 30.425Q153.41100000000003 30.425 151.62900000000002 29.47325Q149.84700000000004 28.5215 148.848 26.7935Q147.84900000000002 25.0655 147.84900000000002 22.73V10.607L151.57500000000005 10.579999999999998V22.703Q151.57500000000005 23.6615 151.89900000000006 24.444499999999998Q152.22300000000004 25.2275 152.79675000000003 25.7945Q153.37050000000002 26.3615 154.13325000000003 26.66525Q154.89600000000004 26.969 155.76000000000002 26.969Q156.65100000000004 26.969 157.41375000000005 26.6585Q158.17650000000003 26.348 158.74350000000004 25.781Q159.31050000000002 25.214 159.62775000000002 24.430999999999997Q159.94500000000002 23.648 159.94500000000002 22.703V10.579999999999998H163.67100000000002V22.73Q163.67100000000002 25.0655 162.67200000000003 26.7935Q161.67300000000003 28.5215 159.89100000000002 29.47325Q158.10900000000004 30.425 155.76000000000002 30.425Z M165.56100000000004 30.02V29.561L172.71600000000004 18.625999999999998H166.37100000000004V15.44H178.38600000000005V15.899L171.25800000000004 26.834H178.11600000000004V30.02Z M198.36600000000004 30.02V21.407Q198.36600000000004 19.9625 197.68425000000005 19.15925Q197.00250000000005 18.356 195.80100000000004 18.356Q195.03150000000005 18.356 194.46450000000004 18.71375Q193.89750000000004 19.0715 193.58025000000004 19.71275Q193.26300000000003 20.354 193.26300000000003 21.191L191.72400000000005 20.165Q191.72400000000005 18.6665 192.43275000000006 17.519Q193.14150000000004 16.371499999999997 194.33625000000004 15.730249999999998Q195.53100000000003 15.089 196.98900000000003 15.089Q199.48650000000004 15.089 200.76225000000005 16.56725Q202.03800000000004 18.0455 202.03800000000004 20.435000000000002V30.02ZM180.78900000000004 30.02V15.44H184.02900000000005V20.273H184.48800000000006V30.02ZM189.59100000000004 30.02V21.407Q189.59100000000004 19.9625 188.90925000000004 19.15925Q188.22750000000005 18.356 187.02600000000004 18.356Q185.87850000000003 18.356 185.18325000000004 19.14575Q184.48800000000006 19.935499999999998 184.48800000000006 21.191L182.94900000000004 20.110999999999997Q182.94900000000004 18.68 183.66450000000003 17.546Q184.38000000000005 16.412 185.58825000000004 15.750499999999999Q186.79650000000004 15.089 188.29500000000004 15.089Q190.00950000000003 15.089 191.10975000000002 15.818000000000001Q192.21000000000004 16.547 192.73650000000004 17.762Q193.26300000000003 18.977 193.26300000000003 20.435000000000002V30.02Z M209.05800000000005 30.425Q207.49200000000005 30.425 206.40525000000005 29.82425Q205.31850000000006 29.2235 204.75825000000006 28.217750000000002Q204.19800000000006 27.212 204.19800000000006 25.997Q204.19800000000006 24.9845 204.50850000000005 24.1475Q204.81900000000005 23.310499999999998 205.51425000000006 22.669249999999998Q206.20950000000005 22.028 207.38400000000004 21.596Q208.19400000000005 21.299 209.31450000000007 21.069499999999998Q210.43500000000006 20.84 211.85250000000005 20.63075Q213.27000000000004 20.4215 214.97100000000006 20.165L213.64800000000005 20.894Q213.64800000000005 19.598 213.02700000000004 18.990499999999997Q212.40600000000006 18.383 210.94800000000006 18.383Q210.13800000000006 18.383 209.26050000000004 18.7745Q208.38300000000004 19.166 208.03200000000004 20.165L204.71100000000004 19.112000000000002Q205.26450000000006 17.302999999999997 206.79000000000005 16.168999999999997Q208.31550000000004 15.035 210.94800000000006 15.035Q212.87850000000006 15.035 214.37700000000007 15.629Q215.87550000000005 16.223 216.64500000000004 17.680999999999997Q217.07700000000006 18.491 217.15800000000007 19.301Q217.23900000000006 20.110999999999997 217.23900000000006 21.11V30.02H214.02600000000004V27.023L214.48500000000004 27.644Q213.41850000000005 29.1155 212.18325000000004 29.77025Q210.94800000000006 30.425 209.05800000000005 30.425ZM209.84100000000007 27.536Q210.85350000000005 27.536 211.54875000000004 27.17825Q212.24400000000006 26.8205 212.65575000000007 26.3615Q213.06750000000005 25.9025 213.21600000000007 25.592Q213.49950000000004 24.997999999999998 213.54675000000003 24.20825Q213.59400000000005 23.4185 213.59400000000005 22.892L214.67400000000006 23.162Q213.04050000000007 23.432 212.02800000000008 23.61425Q211.01550000000006 23.7965 210.39450000000005 23.945Q209.77350000000004 24.0935 209.30100000000004 24.269Q208.76100000000005 24.485 208.43025000000006 24.73475Q208.09950000000006 24.9845 207.94425000000007 25.2815Q207.78900000000004 25.5785 207.78900000000004 25.942999999999998Q207.78900000000004 26.4425 208.03875000000005 26.80025Q208.28850000000006 27.158 208.74750000000006 27.347Q209.20650000000006 27.536 209.84100000000007 27.536Z M230.14500000000004 30.02V23.134999999999998Q230.14500000000004 22.6355 230.09100000000004 21.85925Q230.03700000000003 21.083 229.75350000000003 20.299999999999997Q229.47000000000006 19.517 228.82875000000007 18.990499999999997Q228.18750000000006 18.464 227.01300000000003 18.464Q226.54050000000004 18.464 226.00050000000005 18.612499999999997Q225.46050000000005 18.761 224.98800000000006 19.18625Q224.51550000000003 19.6115 224.21175000000005 20.435Q223.90800000000004 21.258499999999998 223.90800000000004 22.622L221.80200000000005 21.622999999999998Q221.80200000000005 19.895 222.50400000000005 18.383000000000003Q223.20600000000005 16.871000000000002 224.61675000000002 15.9395Q226.02750000000003 15.008 228.17400000000004 15.008Q229.88850000000005 15.008 230.96850000000006 15.5885Q232.04850000000005 16.169 232.64925000000005 17.060000000000002Q233.25000000000006 17.951 233.50650000000005 18.916249999999998Q233.76300000000003 19.8815 233.81700000000004 20.677999999999997Q233.87100000000004 21.4745 233.87100000000004 21.839V30.02ZM220.18200000000004 30.02V15.44H223.44900000000004V20.273H223.90800000000004V30.02Z M237.11100000000005 30.02V15.44H240.78300000000004V30.02Z" fill="#111827"/></svg>
-<span>İşletmeler için</span></a>
+<header class="acilis">
+  <div class="ic ust">
+    <a class="logo" href="/" aria-label="İndirim Uzmanı, işletmeler için"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 244.4 40" role="img" aria-label="İndirim Uzmanı"><defs><linearGradient id="lgk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ef3b2d"/><stop offset="1" stop-color="#ff6a3d"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="#fff"/><path d="M9 11 L17 29 L24 21 L31 25" stroke="#f4512c" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M53.16 7.7719999999999985V4.100000000000001H56.832V7.7719999999999985ZM53.16 30.02V10.579999999999998H56.832V30.02Z M70.27799999999999 30.02V23.134999999999998Q70.27799999999999 22.6355 70.22399999999999 21.85925Q70.17 21.083 69.8865 20.299999999999997Q69.603 19.517 68.96175 18.990499999999997Q68.3205 18.464 67.146 18.464Q66.6735 18.464 66.1335 18.612499999999997Q65.59349999999999 18.761 65.121 19.18625Q64.6485 19.6115 64.34475 20.435Q64.041 21.258499999999998 64.041 22.622L61.934999999999995 21.622999999999998Q61.934999999999995 19.895 62.637 18.383000000000003Q63.339 16.871000000000002 64.74975 15.9395Q66.1605 15.008 68.307 15.008Q70.0215 15.008 71.1015 15.5885Q72.1815 16.169 72.78225 17.060000000000002Q73.383 17.951 73.6395 18.916249999999998Q73.896 19.8815 73.94999999999999 20.677999999999997Q74.00399999999999 21.4745 74.00399999999999 21.839V30.02ZM60.315 30.02V15.44H63.582V20.273H64.041V30.02Z M82.887 30.425Q80.8755 30.425 79.3635 29.4125Q77.8515 28.4 77.00775 26.6585Q76.164 24.917 76.164 22.73Q76.164 20.502499999999998 77.02125000000001 18.76775Q77.8785 17.033 79.43100000000001 16.034Q80.9835 15.035 83.07600000000001 15.035Q85.155 15.035 86.5725 16.0475Q87.99000000000001 17.060000000000002 88.71900000000001 18.8015Q89.44800000000001 20.543 89.44800000000001 22.73Q89.44800000000001 24.917 88.71225000000001 26.6585Q87.9765 28.4 86.5185 29.4125Q85.0605 30.425 82.887 30.425ZM83.48100000000001 27.158Q84.7095 27.158 85.44525 26.6045Q86.181 26.051 86.505 25.052Q86.82900000000001 24.053 86.82900000000001 22.73Q86.82900000000001 21.407 86.505 20.408Q86.181 19.409 85.47225 18.8555Q84.76350000000001 18.302 83.616 18.302Q82.3875 18.302 81.59775 18.902749999999997Q80.808 19.5035 80.43 20.50925Q80.052 21.515 80.052 22.73Q80.052 23.9585 80.41650000000001 24.96425Q80.781 25.97 81.537 26.564Q82.293 27.158 83.48100000000001 27.158ZM86.82900000000001 30.02V20.03H86.37V10.579999999999998H90.069V30.02Z M93.57900000000001 13.415V10.175H97.251V13.415ZM93.57900000000001 30.02V15.44H97.251V30.02Z M100.76100000000001 30.02V15.44H104.001V19.003999999999998L103.65 18.545Q103.93350000000001 17.789 104.406 17.168Q104.8785 16.547 105.56700000000001 16.142Q106.0935 15.818 106.71450000000002 15.63575Q107.33550000000001 15.4535 107.99700000000001 15.40625Q108.6585 15.359 109.32000000000001 15.44V18.869Q108.7125 18.68 107.90925000000001 18.74075Q107.10600000000001 18.801499999999997 106.45800000000001 19.112000000000002Q105.81 19.409 105.3645 19.90175Q104.91900000000001 20.3945 104.68950000000001 21.06275Q104.46000000000001 21.731 104.46000000000001 22.567999999999998V30.02Z M111.61500000000001 13.415V10.175H115.287V13.415ZM111.61500000000001 30.02V15.44H115.287V30.02Z M136.347 30.02V21.407Q136.347 19.9625 135.66525000000001 19.15925Q134.98350000000002 18.356 133.782 18.356Q133.01250000000002 18.356 132.4455 18.71375Q131.8785 19.0715 131.56125 19.71275Q131.244 20.354 131.244 21.191L129.705 20.165Q129.705 18.6665 130.41375 17.519Q131.1225 16.371499999999997 132.31725 15.730249999999998Q133.512 15.089 134.97 15.089Q137.4675 15.089 138.74325 16.56725Q140.019 18.0455 140.019 20.435000000000002V30.02ZM118.77000000000001 30.02V15.44H122.01V20.273H122.46900000000001V30.02ZM127.572 30.02V21.407Q127.572 19.9625 126.89025000000001 19.15925Q126.20850000000002 18.356 125.007 18.356Q123.85950000000001 18.356 123.16425000000001 19.14575Q122.46900000000001 19.935499999999998 122.46900000000001 21.191L120.93 20.110999999999997Q120.93 18.68 121.6455 17.546Q122.361 16.412 123.56925000000001 15.750499999999999Q124.7775 15.089 126.27600000000001 15.089Q127.99050000000001 15.089 129.09075 15.818000000000001Q130.191 16.547 130.7175 17.762Q131.244 18.977 131.244 20.435000000000002V30.02Z  M155.76000000000002 30.425Q153.41100000000003 30.425 151.62900000000002 29.47325Q149.84700000000004 28.5215 148.848 26.7935Q147.84900000000002 25.0655 147.84900000000002 22.73V10.607L151.57500000000005 10.579999999999998V22.703Q151.57500000000005 23.6615 151.89900000000006 24.444499999999998Q152.22300000000004 25.2275 152.79675000000003 25.7945Q153.37050000000002 26.3615 154.13325000000003 26.66525Q154.89600000000004 26.969 155.76000000000002 26.969Q156.65100000000004 26.969 157.41375000000005 26.6585Q158.17650000000003 26.348 158.74350000000004 25.781Q159.31050000000002 25.214 159.62775000000002 24.430999999999997Q159.94500000000002 23.648 159.94500000000002 22.703V10.579999999999998H163.67100000000002V22.73Q163.67100000000002 25.0655 162.67200000000003 26.7935Q161.67300000000003 28.5215 159.89100000000002 29.47325Q158.10900000000004 30.425 155.76000000000002 30.425Z M165.56100000000004 30.02V29.561L172.71600000000004 18.625999999999998H166.37100000000004V15.44H178.38600000000005V15.899L171.25800000000004 26.834H178.11600000000004V30.02Z M198.36600000000004 30.02V21.407Q198.36600000000004 19.9625 197.68425000000005 19.15925Q197.00250000000005 18.356 195.80100000000004 18.356Q195.03150000000005 18.356 194.46450000000004 18.71375Q193.89750000000004 19.0715 193.58025000000004 19.71275Q193.26300000000003 20.354 193.26300000000003 21.191L191.72400000000005 20.165Q191.72400000000005 18.6665 192.43275000000006 17.519Q193.14150000000004 16.371499999999997 194.33625000000004 15.730249999999998Q195.53100000000003 15.089 196.98900000000003 15.089Q199.48650000000004 15.089 200.76225000000005 16.56725Q202.03800000000004 18.0455 202.03800000000004 20.435000000000002V30.02ZM180.78900000000004 30.02V15.44H184.02900000000005V20.273H184.48800000000006V30.02ZM189.59100000000004 30.02V21.407Q189.59100000000004 19.9625 188.90925000000004 19.15925Q188.22750000000005 18.356 187.02600000000004 18.356Q185.87850000000003 18.356 185.18325000000004 19.14575Q184.48800000000006 19.935499999999998 184.48800000000006 21.191L182.94900000000004 20.110999999999997Q182.94900000000004 18.68 183.66450000000003 17.546Q184.38000000000005 16.412 185.58825000000004 15.750499999999999Q186.79650000000004 15.089 188.29500000000004 15.089Q190.00950000000003 15.089 191.10975000000002 15.818000000000001Q192.21000000000004 16.547 192.73650000000004 17.762Q193.26300000000003 18.977 193.26300000000003 20.435000000000002V30.02Z M209.05800000000005 30.425Q207.49200000000005 30.425 206.40525000000005 29.82425Q205.31850000000006 29.2235 204.75825000000006 28.217750000000002Q204.19800000000006 27.212 204.19800000000006 25.997Q204.19800000000006 24.9845 204.50850000000005 24.1475Q204.81900000000005 23.310499999999998 205.51425000000006 22.669249999999998Q206.20950000000005 22.028 207.38400000000004 21.596Q208.19400000000005 21.299 209.31450000000007 21.069499999999998Q210.43500000000006 20.84 211.85250000000005 20.63075Q213.27000000000004 20.4215 214.97100000000006 20.165L213.64800000000005 20.894Q213.64800000000005 19.598 213.02700000000004 18.990499999999997Q212.40600000000006 18.383 210.94800000000006 18.383Q210.13800000000006 18.383 209.26050000000004 18.7745Q208.38300000000004 19.166 208.03200000000004 20.165L204.71100000000004 19.112000000000002Q205.26450000000006 17.302999999999997 206.79000000000005 16.168999999999997Q208.31550000000004 15.035 210.94800000000006 15.035Q212.87850000000006 15.035 214.37700000000007 15.629Q215.87550000000005 16.223 216.64500000000004 17.680999999999997Q217.07700000000006 18.491 217.15800000000007 19.301Q217.23900000000006 20.110999999999997 217.23900000000006 21.11V30.02H214.02600000000004V27.023L214.48500000000004 27.644Q213.41850000000005 29.1155 212.18325000000004 29.77025Q210.94800000000006 30.425 209.05800000000005 30.425ZM209.84100000000007 27.536Q210.85350000000005 27.536 211.54875000000004 27.17825Q212.24400000000006 26.8205 212.65575000000007 26.3615Q213.06750000000005 25.9025 213.21600000000007 25.592Q213.49950000000004 24.997999999999998 213.54675000000003 24.20825Q213.59400000000005 23.4185 213.59400000000005 22.892L214.67400000000006 23.162Q213.04050000000007 23.432 212.02800000000008 23.61425Q211.01550000000006 23.7965 210.39450000000005 23.945Q209.77350000000004 24.0935 209.30100000000004 24.269Q208.76100000000005 24.485 208.43025000000006 24.73475Q208.09950000000006 24.9845 207.94425000000007 25.2815Q207.78900000000004 25.5785 207.78900000000004 25.942999999999998Q207.78900000000004 26.4425 208.03875000000005 26.80025Q208.28850000000006 27.158 208.74750000000006 27.347Q209.20650000000006 27.536 209.84100000000007 27.536Z M230.14500000000004 30.02V23.134999999999998Q230.14500000000004 22.6355 230.09100000000004 21.85925Q230.03700000000003 21.083 229.75350000000003 20.299999999999997Q229.47000000000006 19.517 228.82875000000007 18.990499999999997Q228.18750000000006 18.464 227.01300000000003 18.464Q226.54050000000004 18.464 226.00050000000005 18.612499999999997Q225.46050000000005 18.761 224.98800000000006 19.18625Q224.51550000000003 19.6115 224.21175000000005 20.435Q223.90800000000004 21.258499999999998 223.90800000000004 22.622L221.80200000000005 21.622999999999998Q221.80200000000005 19.895 222.50400000000005 18.383000000000003Q223.20600000000005 16.871000000000002 224.61675000000002 15.9395Q226.02750000000003 15.008 228.17400000000004 15.008Q229.88850000000005 15.008 230.96850000000006 15.5885Q232.04850000000005 16.169 232.64925000000005 17.060000000000002Q233.25000000000006 17.951 233.50650000000005 18.916249999999998Q233.76300000000003 19.8815 233.81700000000004 20.677999999999997Q233.87100000000004 21.4745 233.87100000000004 21.839V30.02ZM220.18200000000004 30.02V15.44H223.44900000000004V20.273H223.90800000000004V30.02Z M237.11100000000005 30.02V15.44H240.78300000000004V30.02Z" fill="#ffffff"/></svg>
+<span>İşletmeler</span></a>
     <nav>
       <a href="#yontem">Yöntem</a>
       <a href="#isbirlikleri">İş birlikleri</a>
-      <a href="#iletisim">İletişim</a>
-      <a class="dis" href="https://www.indirimuzmani.com/">indirimuzmani.com ↗</a>
+      <a href="https://www.indirimuzmani.com/">indirimuzmani.com ↗</a>
+      <a class="cta" href="#iletisim">İletişime geçin</a>
     </nav>
-  </header>
+  </div>
 
-  <div class="kahraman">
+  <div class="ic sahne">
     <div>
-      <p class="kimler">Mağazalar, markalar ve satıcılar için</p>
-      <h1>İndiriminiz gerçekse, bunu <em>fiyat geçmişi</em> söyler.</h1>
-      <p class="giris">İndirim Uzmanı 24 mağaza ve markadaki 14 milyondan fazla ürünün fiyatını izler. Etiketteki yüzdeye bakmaz; ürünün geçmişte gerçekten kaça satıldığına bakar ve gerçek indirimi alıcıya ulaştırır.</p>
+      <p class="ust-yazi">Mağazalar, markalar ve satıcılar için</p>
+      <h1>İndiriminiz gerçekse, bunu <span>fiyat geçmişi</span> söyler.</h1>
+      <p class="giris">İndirim Uzmanı 24 mağaza ve markadaki 14 milyondan fazla ürünün fiyatını izler. Etiketteki yüzdeye bakmaz; ürünün gerçekten kaça satıldığına bakar ve gerçek indirimi alıcıya ulaştırır.</p>
       <div class="dugmeler">
         <a class="dugme" href="#iletisim">İş birliği için yazın</a>
         <a class="ikincil" href="#yontem">Nasıl karar veriyoruz</a>
       </div>
     </div>
-
-    <figure class="grafik">
-      <svg viewBox="0 0 600 372" role="img" aria-label="Aynı ürünün 90 günlük fiyatı: önce zam yapılıp eski fiyata dönülüyor, sonra fiyat dönemin en düşüğüne iniyor. Yalnız ikinci düşüş gerçek indirim sayılıyor.">
-        <line class="g-eksen" x1="0" y1="340" x2="600" y2="340"/>
-        <line class="g-eksen" x1="0" y1="250" x2="600" y2="250" stroke-dasharray="2 6"/>
-        <line class="g-eksen" x1="0" y1="160" x2="600" y2="160" stroke-dasharray="2 6"/>
-        <line class="g-eksen" x1="0" y1="70" x2="600" y2="70" stroke-dasharray="2 6"/>
-        <text class="g-yazi" x="0" y="362">90 gün önce</text>
-        <text class="g-yazi" x="600" y="362" text-anchor="end">bugün</text>
-
-        <path class="g-cizgi" pathLength="1" d="M0 160 H140 V70 H245 V160 H390"/>
-        <path class="g-marka" pathLength="1" d="M390 160 V250 H600"/>
-
-        <text class="g-fiyat" x="6" y="148">1.299 TL</text>
-        <text class="g-fiyat" x="148" y="58">1.699 TL</text>
-        <text class="g-yazi" x="148" y="92">zam</text>
-        <text class="g-kotu" x="255" y="148">“%24 indirim”</text>
-        <text class="g-yazi" x="255" y="128">eski fiyatına döndü</text>
-
-        <g class="g-son">
-          <circle class="g-nokta" cx="390" cy="250" r="7"/>
-          <text class="g-iyi" x="406" y="238">999 TL</text>
-          <text class="g-not" x="406" y="276">90 günün en düşüğü</text>
-          <text class="g-yazi" x="406" y="295">yayınlanan indirim bu</text>
-        </g>
-      </svg>
-      <figcaption>Aynı ürün, 90 gün. Ortadaki “indirim” zamdan dönüştür ve sitede yer almaz. Sağdaki düşüş dönemin en düşük fiyatıdır; okura giden odur.</figcaption>
-    </figure>
+    <div class="yigin" id="yigin" aria-label="Sitede şu an yayında olan indirimlerden örnekler">
+      <div class="kart bos"><div class="gorsel"></div><div><div class="ad">&nbsp;<br>&nbsp;</div><div class="fiyat">&nbsp;</div></div></div>
+      <div class="kart bos"><div class="gorsel"></div><div><div class="ad">&nbsp;<br>&nbsp;</div><div class="fiyat">&nbsp;</div></div></div>
+      <div class="kart bos"><div class="gorsel"></div><div><div class="ad">&nbsp;<br>&nbsp;</div><div class="fiyat">&nbsp;</div></div></div>
+      <div class="canli"><i></i>şu an sitede yayında</div>
+    </div>
   </div>
 
-  <div class="rakamlar">
-    <div><b>14 milyon+</b><span>fiyatı izlenen ürün</span></div>
-    <div><b>57 milyon</b><span>fiyat geçmişi kaydı</span></div>
+  <div class="cizgi-bandi" aria-hidden="true">
+    <svg viewBox="0 0 1200 132" preserveAspectRatio="none">
+      <path class="zemin" d="M0 132 V44 H210 V14 H420 V44 H640 V84 H900 V108 H1200 V132 Z"/>
+      <path class="hat" d="M0 44 H210 V14 H420 V44 H640 V84 H900 V108 H1200"/>
+    </svg>
+  </div>
+</header>
+
+<div class="rakamlar">
+  <div class="ic">
+    <div><b>14<small>milyon+</small></b><span>fiyatı izlenen ürün</span></div>
+    <div><b>57<small>milyon</small></b><span>fiyat geçmişi kaydı</span></div>
     <div><b>24</b><span>mağaza ve marka</span></div>
     <div><b>2023</b><span>yılından beri kesintisiz kayıt</span></div>
   </div>
-
-  <section id="yontem">
-    <div class="bolum-bas">
-      <h2>Bir indirimi yayınlamadan önce dört şeye bakarız.</h2>
-      <p>Okurun bize güvenmesinin tek sebebi bu sıradır. Aynı sıra, sizin indiriminizin neden öne çıktığını ya da çıkmadığını da açıklar.</p>
-    </div>
-    <ol class="yontem">
-      <li><span class="no">01</span><h3>Fiyatı kendimiz kaydederiz</h3><p>Ürünün eski fiyatını mağazanın yazdığı üstü çizili rakamdan almayız. Her fiyat değişimini gördüğümüz gün kaydederiz ve karşılaştırmayı bu kayıtla yaparız.</p></li>
-      <li><span class="no">02</span><h3>Ölçü, son 90 günün olağan fiyatıdır</h3><p>Bir fiyat ne kadar uzun süre geçerli kaldıysa o kadar ağırlık taşır. Birkaç günlük zam olağan fiyatı yükseltmez; zamdan dönüş indirim sayılmaz.</p></li>
-      <li><span class="no">03</span><h3>Başka mağazaya da bakarız</h3><p>Aynı ürün başka bir mağazada ya da aynı sayfadaki başka bir satıcıda daha ucuzsa indirim sitede gösterilmez.</p></li>
-      <li><span class="no">04</span><h3>En iyiler öne çıkar</h3><p>Uzun süredir görülmemiş bir fiyat “flaş” olarak işaretlenir. Flaş indirimler ana sayfada üst sırada yer alır ve Telegram kanalına gider.</p></li>
-    </ol>
-  </section>
-
-  <section id="isbirlikleri">
-    <div class="bolum-bas">
-      <h2>Üç iş birliği yolu.</h2>
-      <p>Hangisini seçerseniz seçin kural aynıdır: yayınlanan her indirim yukarıdaki dört kontrolden geçer.</p>
-    </div>
-    <div class="teklifler">
-      <div class="teklif">
-        <div><h3>Kampanya ve kupon bildirimi</h3><span class="etiket">ÜCRETSİZ</span></div>
-        <div>
-          <p>Kampanyanızı, kupon kodunuzu ya da mağaza indiriminizi bize bildirin. Fiyat geçmişiyle karşılaştırırız; tutuyorsa indirim kodları ve fırsat sayfalarında yayınlarız.</p>
-          <ul><li>Mağazalar, markalar ve pazaryeri satıcıları için</li><li>Kupon kodu, sepet indirimi, dönemsel kampanya</li><li>Başlangıç ve bitiş tarihiyle birlikte yayınlanır</li></ul>
-        </div>
-      </div>
-      <div class="teklif">
-        <div><h3>Satış ortaklığı</h3><span class="etiket">KOMİSYON</span></div>
-        <div>
-          <p>Bir ortaklık programınız varsa katılırız. Bizden gelen satışlar sizin programınızın koşullarıyla ölçülür; sabit ücret yoktur.</p>
-          <ul><li>Ortaklık programı olan mağazalar ve markalar için</li><li>Ürün sayfalarında ve paylaşımlarda ortaklık bağlantısı</li><li>Okura her yerde “ortaklık” olarak belirtilir</li></ul>
-        </div>
-      </div>
-      <div class="teklif">
-        <div><h3>Sponsorlu vitrin</h3><span class="etiket dolu">ÜCRETLİ</span></div>
-        <div>
-          <p>Ana sayfada vitrin alanı, Telegram kanalında ve Instagram’da paylaşım. Kampanya döneminize göre birlikte planlarız.</p>
-          <ul><li>Sponsorlu içerik açıkça etiketlenir</li><li class="ilke">Fiyat geçmişi kontrolünden geçmeyen bir indirim ücret karşılığında da öne çıkarılmaz</li></ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="bolum-bas">
-      <h2>İndiriminiz okurla nerede buluşur.</h2>
-      <p>Aynı indirim tek bir kayıttan dört yere gider; ayrı ayrı içerik hazırlamanız gerekmez.</p>
-    </div>
-    <div class="yerler">
-      <div><b>Site</b><span>Fırsat ve kategori sayfaları; ürün sayfasında fiyat geçmişi grafiği.</span></div>
-      <div><b>Telegram</b><span>Öne çıkan indirimler kanalda, görseli ve bağlantısıyla.</span></div>
-      <div><b>Instagram</b><span>Seçilen fırsatlar gönderi ve hikâye olarak.</span></div>
-      <div><b>Fiyat alarmı</b><span>Ürünü takip eden üyelere e-posta ile.</span></div>
-    </div>
-  </section>
 </div>
 
-<div class="iletisim" id="iletisim">
-  <div class="sar izgara">
+<section class="yontem" id="yontem">
+  <div class="ic">
+    <figure class="grafik" id="grafik" style="margin:0">
+      <svg viewBox="0 0 640 400" role="img" aria-label="Aynı ürünün 90 günlük fiyatı: önce zam yapılıp eski fiyata dönülüyor, sonra fiyat dönemin en düşüğüne iniyor. Yalnız ikinci düşüş gerçek indirim sayılıyor.">
+        <line class="g-eksen" x1="0" y1="360" x2="640" y2="360"/>
+        <line class="g-eksen" x1="0" y1="270" x2="640" y2="270" stroke-dasharray="2 7"/>
+        <line class="g-eksen" x1="0" y1="180" x2="640" y2="180" stroke-dasharray="2 7"/>
+        <line class="g-eksen" x1="0" y1="90" x2="640" y2="90" stroke-dasharray="2 7"/>
+        <text class="g-yazi" x="0" y="386">90 gün önce</text>
+        <text class="g-yazi" x="640" y="386" text-anchor="end">bugün</text>
+        <path class="g-alan" d="M400 180 V270 H640 V360 H400 Z"/>
+        <path class="g-cizgi" pathLength="1" d="M0 180 H150 V90 H262 V180 H400"/>
+        <path class="g-marka" pathLength="1" d="M400 180 V270 H640"/>
+        <text class="g-fiyat" x="6" y="166">1.299 TL</text>
+        <text class="g-fiyat" x="158" y="76">1.699 TL</text>
+        <text class="g-yazi" x="158" y="112">zam</text>
+        <text class="g-kotu" x="270" y="166">“%24 indirim”</text>
+        <text class="g-yazi" x="270" y="144">eski fiyatına döndü</text>
+        <g class="g-son">
+          <circle class="g-nokta" cx="400" cy="270" r="10"/>
+          <text class="g-iyi" x="420" y="254">999 TL</text>
+          <text class="g-not" x="420" y="300">90 günün en düşüğü</text>
+          <text class="g-yazi" x="420" y="320">yayınlanan indirim bu</text>
+        </g>
+      </svg>
+      <p>Aynı ürün, 90 gün. Ortadaki “indirim” zamdan dönüştür ve sitede yer almaz. Sağdaki düşüş dönemin en düşük fiyatıdır; okura giden odur.</p>
+    </figure>
+    <div>
+      <p class="ust-yazi">Yöntem</p>
+      <h2>Yayınlamadan önce dört şeye bakarız.</h2>
+      <ol class="adimlar">
+        <li><h3>Fiyatı kendimiz kaydederiz</h3><p>Eski fiyatı mağazanın yazdığı üstü çizili rakamdan almayız. Her fiyat değişimini gördüğümüz gün kaydeder, karşılaştırmayı bu kayıtla yaparız.</p></li>
+        <li><h3>Ölçü, son 90 günün olağan fiyatıdır</h3><p>Bir fiyat ne kadar uzun süre geçerli kaldıysa o kadar ağırlık taşır. Birkaç günlük zam olağan fiyatı yükseltmez; zamdan dönüş indirim sayılmaz.</p></li>
+        <li><h3>Başka mağazaya da bakarız</h3><p>Aynı ürün başka bir mağazada ya da aynı sayfadaki başka bir satıcıda daha ucuzsa indirim sitede gösterilmez.</p></li>
+        <li><h3>En iyiler öne çıkar</h3><p>Uzun süredir görülmemiş bir fiyat “flaş” olarak işaretlenir. Flaş indirimler ana sayfada üst sırada yer alır ve Telegram kanalına gider.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="serit" id="serit" hidden>
+  <div class="ic bas">
+    <h2>Şu an sitede yayında olanlar.</h2>
+    <p>Bu kartlar örnek değil. Her biri bugün fiyat geçmişi kontrolünden geçti ve okura bu hâliyle gösteriliyor.</p>
+  </div>
+  <div class="serit-kaydir"><div class="akis" id="akis"></div></div>
+</section>
+
+<div class="teklifler-bas" id="isbirlikleri">
+  <div class="ic">
+    <h2>Üç iş birliği yolu.</h2>
+    <p>Hangisini seçerseniz seçin kural aynıdır: yayınlanan her indirim dört kontrolden geçer.</p>
+  </div>
+</div>
+<div class="teklifler">
+  <article class="teklif">
+    <span class="etiket">ÜCRETSİZ</span>
+    <h3>Kampanya ve kupon bildirimi</h3>
+    <p>Kampanyanızı, kupon kodunuzu ya da mağaza indiriminizi bildirin. Fiyat geçmişiyle karşılaştırırız; tutuyorsa indirim kodları ve fırsat sayfalarında yayınlarız.</p>
+    <ul><li>Mağazalar, markalar, pazaryeri satıcıları</li><li>Kupon kodu, sepet indirimi, dönemsel kampanya</li><li>Başlangıç ve bitiş tarihiyle yayınlanır</li></ul>
+  </article>
+  <article class="teklif">
+    <span class="etiket">KOMİSYON</span>
+    <h3>Satış ortaklığı</h3>
+    <p>Bir ortaklık programınız varsa katılırız. Bizden gelen satışlar sizin programınızın koşullarıyla ölçülür; sabit ücret yoktur.</p>
+    <ul><li>Ortaklık programı olan mağazalar ve markalar</li><li>Ürün sayfalarında ve paylaşımlarda bağlantı</li><li>Okura her yerde “ortaklık” olarak belirtilir</li></ul>
+  </article>
+  <article class="teklif">
+    <span class="etiket">ÜCRETLİ</span>
+    <h3>Sponsorlu vitrin</h3>
+    <p>Ana sayfada vitrin alanı, Telegram kanalında ve Instagram’da paylaşım. Kampanya döneminize göre birlikte planlarız.</p>
+    <ul><li>Sponsorlu içerik açıkça etiketlenir</li><li>Fiyat geçmişi kontrolünden geçmeyen indirim ücret karşılığında da öne çıkarılmaz</li></ul>
+  </article>
+</div>
+
+<section class="yerler">
+  <div class="ic">
+    <p class="ust-yazi" style="color:var(--marka-koyu)">Dört kanal, tek kayıt</p>
+    <h2>İndiriminiz okurla nerede buluşur.</h2>
+    <div class="izgara">
+      <div class="yer"><div class="sahne2 s-site"><div class="mini" data-yer="site"><div class="m-ad">Ürün sayfası</div></div></div><b>Site</b><span>Fırsat ve kategori sayfaları; ürün sayfasında fiyat geçmişi grafiği.</span></div>
+      <div class="yer"><div class="sahne2 s-tg"><div class="mini balon" data-yer="tg"><div class="m-ad">Telegram kanalı</div></div></div><b>Telegram</b><span>Öne çıkan indirimler kanalda, görseli ve bağlantısıyla.</span></div>
+      <div class="yer"><div class="sahne2 s-ig"><div class="hikaye" data-yer="ig"></div></div><b>Instagram</b><span>Seçilen fırsatlar gönderi ve hikâye olarak.</span></div>
+      <div class="yer"><div class="sahne2 s-ep"><div class="mini zarf" data-yer="ep"><div class="konu">Fiyat alarmı</div></div></div><b>Fiyat alarmı</b><span>Ürünü takip eden üyelere e-posta ile.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="iletisim" id="iletisim">
+  <div class="ic">
     <div class="yan">
       <h2>Yazın, birlikte bakalım.</h2>
       <p>Mesajınız doğrudan ekibimize ulaşır. Hangi mağazada sattığınızı ve aklınızdaki iş birliğini birkaç cümleyle yazmanız yeterli.</p>
@@ -297,10 +391,10 @@ footer a { color: #c8cbd0; }
       </div>
     </form>
   </div>
-</div>
+</section>
 
 <footer>
-  <div class="sar">
+  <div class="ic">
     <span>© 2026 İndirim Uzmanı</span>
     <span><a href="https://www.indirimuzmani.com/">indirimuzmani.com</a></span>
     <span>Sitedeki mağaza bağlantıları ortaklık bağlantısıdır.</span>
@@ -309,6 +403,64 @@ footer a { color: #c8cbd0; }
 
 <script>
 (function () {
+  var API = 'https://api.indirimuzmani.com/katalog/api/anasayfa';
+  var SITE = 'https://www.indirimuzmani.com';
+  var MAGAZA = { TRENDYOL: 'Trendyol', HEPSIBURADA: 'Hepsiburada', AMAZON: 'Amazon', N11: 'n11', PAZARAMA: 'Pazarama', IDEFIX: 'İdefix',
+    ELEKTRONIK: 'Elektronik', MARKET: 'Market', MEDIAMARKT: 'MediaMarkt', VATAN: 'Vatan', MIGROS: 'Migros', SOK: 'Şok', GRATIS: 'Gratis', ROSSMANN: 'Rossmann' };
+  var SAYFA = { TRENDYOL: '/card-detail/', HEPSIBURADA: '/h-card-detail/', AMAZON: '/a-card-detail/', ELEKTRONIK: '/e-card-detail/', N11: '/n-card-detail/',
+    PAZARAMA: '/pz-card-detail/', IDEFIX: '/ix-card-detail/', MARKET: '/mg-card-detail/' };
+  function tl(v) { return Number(v).toLocaleString('tr-TR', { maximumFractionDigits: 2 }) + ' TL'; }
+  function el(etiket, sinif, metin) { var e = document.createElement(etiket); if (sinif) e.className = sinif; if (metin != null) e.textContent = metin; return e; }
+  function magazaAdi(x) { return MAGAZA[x.magaza] || MAGAZA[x.kaynak] || (x.magaza || x.kaynak || ''); }
+  function amazon(x) { return x.kaynak === 'AMAZON'; } // Amazon fiyati sitede gosterilmez
+
+  function kart(x) {
+    var a = el('a', 'kart'); a.href = SITE + (SAYFA[x.kaynak] || '/card-detail/') + '?oid=' + x.oid; a.target = '_blank'; a.rel = 'noopener';
+    var g = el('div', 'gorsel'); var im = el('img'); im.src = x.imageUrl; im.alt = ''; im.loading = 'lazy'; im.referrerPolicy = 'no-referrer';
+    im.onerror = function () { a.remove(); };
+    g.appendChild(im); a.appendChild(g);
+    var d = el('div'); d.appendChild(el('div', 'magaza', magazaAdi(x))); d.appendChild(el('div', 'ad', x.name));
+    var f = el('div', 'fiyat');
+    if (amazon(x)) { f.appendChild(el('span', 'eski', '')); f.appendChild(el('span', 'oran', '%' + x.indirimOraniYuzde + ' indirim')); }
+    else { f.appendChild(el('span', 'yeni', tl(x.yeniFiyat))); f.appendChild(el('span', 'eski', tl(x.eskiFiyat))); f.appendChild(el('span', 'oran', '%' + x.indirimOraniYuzde)); }
+    d.appendChild(f); a.appendChild(d); return a;
+  }
+
+  function mini(x, tur) {
+    var k = document.querySelector('[data-yer="' + tur + '"]'); if (!k || !x) return;
+    k.textContent = '';
+    var im = el('img'); im.src = x.imageUrl; im.alt = ''; im.referrerPolicy = 'no-referrer';
+    var fiyat = amazon(x) ? '%' + x.indirimOraniYuzde + ' indirim' : tl(x.yeniFiyat);
+    if (tur === 'ig') { k.appendChild(im); k.appendChild(el('div', 'm-ad', x.name)); k.appendChild(el('div', 'h-fiyat', fiyat)); return; }
+    if (tur === 'ep') { k.appendChild(el('div', 'konu', '🔔 Fiyat alarmı: ' + fiyat)); k.appendChild(el('div', 'm-ad', x.name)); k.appendChild(el('div', '', 'Takip ettiğin ürün belirlediğin fiyatın altına indi.')); return; }
+    k.appendChild(im); k.appendChild(el('div', 'm-ad', x.name));
+    var f = el('div', 'm-fiyat', fiyat); if (!amazon(x)) { var s = el('s', '', tl(x.eskiFiyat)); f.appendChild(s); } k.appendChild(f);
+    if (tur === 'site') { k.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 200 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 H60 V4 H104 V10 H150 V26 H200" fill="none" stroke="#f4512c" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>'); }
+  }
+
+  fetch(API).then(function (c) { return c.json(); }).then(function (v) {
+    var gor = {}, liste = [];
+    (v.dip || []).concat(v.editor || [], v.sicak || []).forEach(function (x) {
+      if (!x || !x.imageUrl || !x.name || x.indirimDurumu !== 'DEVAM' || !(x.indirimOraniYuzde >= 10)) return;
+      var a = x.kaynak + '|' + x.id; if (gor[a]) return; gor[a] = 1; liste.push(x);
+    });
+    if (liste.length < 4) return;
+    var y = document.getElementById('yigin');
+    y.querySelectorAll('.kart').forEach(function (k, i) { var yeni = kart(liste[i]); k.replaceWith(yeni); });
+    mini(liste[3], 'site'); mini(liste[4] || liste[0], 'tg'); mini(liste[5] || liste[1], 'ig'); mini(liste[6] || liste[2], 'ep');
+    var akis = document.getElementById('akis'), kalan = liste.slice(3, 23);
+    if (kalan.length >= 6) {
+      kalan.concat(kalan).forEach(function (x) { akis.appendChild(kart(x)); });
+      akis.classList.add('doner');
+      document.getElementById('serit').hidden = false;
+    }
+  }).catch(function () { /* canli veri gelmezse sayfa onsuz da tam */ });
+
+  var grafik = document.getElementById('grafik');
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (g, o) { g.forEach(function (x) { if (x.isIntersecting) { grafik.classList.add('gorundu'); o.disconnect(); } }); }, { threshold: .35 }).observe(grafik);
+  } else { grafik.classList.add('gorundu'); }
+
   var form = document.getElementById('form'), durum = document.getElementById('durum'), dugme = document.getElementById('gonder');
   function yaz(metin, sinif) { durum.textContent = metin; durum.className = sinif || ''; }
   form.addEventListener('submit', function (e) {
