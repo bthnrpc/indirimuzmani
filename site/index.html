@@ -58,7 +58,9 @@ h2 { font: 800 clamp(28px, 2.9vw, 44px)/1.06 var(--baslik); letter-spacing: -.02
 .ust nav { display: flex; align-items: center; gap: 30px; font-size: 15.5px; font-weight: 700; }
 .ust nav a { text-decoration: none; opacity: .92; }
 .ust nav a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 6px; }
-.ust nav .cta { background: var(--marka); color: #fff; padding: 11px 18px; border-radius: 6px; opacity: 1; }
+.ust nav .cta { background: var(--marka); color: #fff; padding: 11px 18px; border-radius: 6px; opacity: 1; white-space: nowrap; }
+.ust .logo { flex: none; }
+.ust nav { flex: none; }
 .ust nav .cta:hover { text-decoration: none; background: var(--marka-koyu); }
 
 .sahne { position: relative; flex: 1; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: clamp(24px, 4vw, 80px); align-items: center; padding-top: 30px; padding-bottom: 136px; }
@@ -227,6 +229,9 @@ footer a { color: #d5d8dc; }
 @media (max-width: 560px) {
   body { font-size: 16px; }
   .ust .logo span { display: none; }
+  .ust { padding-top: 18px; gap: 12px; }
+  .ust .logo svg { height: 27px; }
+  .ust nav .cta { font-size: 13.5px; padding: 9px 13px; }
   .yigin { height: 330px; }
   .yigin .kart { width: 86%; grid-template-columns: 72px 1fr; }
   .yigin .kart .gorsel { width: 72px; height: 72px; }
